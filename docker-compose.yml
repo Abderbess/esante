@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: esante-mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: test
+      MYSQL_DATABASE: esante
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb-data:/var/lib/mysql
+
+  mongodb:
+    image: mongo:6
+    container_name: esante-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: esante-backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mariadb
+      - mongodb
+
+  frontend:
+    build:
+      context: ./front/mon-app-esante
+      dockerfile: Dockerfile
+    container_name: esante-frontend
+    ports:
+      - "8081:8081"
+    stdin_open: true
+    tty: true
+    depends_on:
+      - backend
+
+volumes:
+  mariadb-data:
+  mongodb-data:

@@ -1,0 +1,6 @@
+projectKey=backend-cda
+serverUrl=http://localhost:9000
+serverVersion=25.6.0.109173
+dashboardUrl=http://localhost:9000/dashboard?id=backend-cda
+ceTaskId=9e02d56b-0bcc-4b07-8054-79a812023ebb
+ceTaskUrl=http://localhost:9000/api/ce/task?id=9e02d56b-0bcc-4b07-8054-79a812023ebb
